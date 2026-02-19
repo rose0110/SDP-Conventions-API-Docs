@@ -641,5 +641,11 @@
         "name": "X-API-Key"
       }
     }
-  }
+  },
+  "servers": [
+    {
+      "url": "https://sdp-conventions-api.onrender.com",
+      "description": "Serveur en ligne (Render)"
+    }
+  ]
 }
