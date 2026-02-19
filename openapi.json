@@ -14,6 +14,11 @@
         "summary": "Liste de toutes les conventions",
         "description": "Retourne la liste resumee de toutes les conventions extraites.",
         "operationId": "list_conventions_conventions__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "limit",
@@ -73,6 +78,11 @@
         "summary": "Convention par IDCC",
         "description": "Retourne une convention par son numero IDCC.",
         "operationId": "get_by_idcc_conventions_idcc__idcc__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "idcc",
@@ -126,6 +136,11 @@
         "summary": "Convention par nom de fichier",
         "description": "Retourne une convention par son nom de fichier source.",
         "operationId": "get_by_filename_conventions_file__filename__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "filename",
@@ -167,6 +182,11 @@
         "summary": "Sommaire d'une convention",
         "description": "Retourne le sommaire (table des matieres) d'une convention.",
         "operationId": "get_toc_conventions_idcc__idcc__toc_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "idcc",
@@ -208,6 +228,11 @@
         "summary": "Sections d'une convention",
         "description": "Retourne les sections d'une convention, avec filtre optionnel.",
         "operationId": "get_sections_conventions_idcc__idcc__sections_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "idcc",
@@ -267,6 +292,11 @@
         "summary": "Metadonnees d'une convention",
         "description": "Retourne uniquement les metadonnees d'une convention.",
         "operationId": "get_metadata_conventions_idcc__idcc__metadata_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "idcc",
@@ -308,6 +338,11 @@
         "summary": "Recherche par nom ou IDCC",
         "description": "Recherche dans les noms et numeros IDCC des conventions.\n\nExemples :\n- `/search/?q=metallurgie` → toutes les conventions metallurgie\n- `/search/?q=1486` → convention IDCC 1486\n- `/search/?q=hotel` → conventions hotellerie",
         "operationId": "search_conventions_search__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "q",
@@ -364,6 +399,11 @@
         "summary": "Recherche dans les sections",
         "description": "Recherche un mot-cle dans le contenu des sections de toutes les conventions.\n\nExemples :\n- `/search/section?keyword=maladie` → sections parlant de maladie\n- `/search/section?keyword=conges` → sections sur les conges\n- `/search/section?keyword=indemnite` → sections sur les indemnites",
         "operationId": "search_in_sections_search_section_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
             "name": "keyword",
@@ -429,7 +469,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/stats": {
@@ -449,7 +494,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/sync": {
@@ -469,7 +519,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/reload": {
@@ -489,7 +544,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/list": {
@@ -509,7 +569,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     }
   },
@@ -567,6 +632,13 @@
           "type"
         ],
         "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
       }
     }
   }
